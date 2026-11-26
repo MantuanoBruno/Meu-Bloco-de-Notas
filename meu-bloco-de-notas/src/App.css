@@ -1,0 +1,542 @@
+/* ===== Layout geral ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #f7f7f5;
+  border-right: 1px solid #ebebe9;
+  padding: 12px 8px;
+}
+
+.workspace {
+  padding: 8px 10px 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #5f5e5b;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #efefed;
+}
+
+.nav-item.active {
+  background: #e8e8e5;
+  color: #37352f;
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  padding: 48px 48px 80px;
+}
+
+.page-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+/* ===== Botões ===== */
+button {
+  padding: 6px 12px;
+  border: 1px solid #e0e0de;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #37352f;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f1f1ef;
+}
+
+button.active {
+  background: #e7f3fb;
+  border-color: #2383e2;
+  color: #2383e2;
+}
+
+button[type="submit"] {
+  background: #2383e2;
+  border-color: #2383e2;
+  color: #ffffff;
+}
+
+button[type="submit"]:hover {
+  background: #0f6fd0;
+}
+
+button.danger {
+  color: #eb5757;
+}
+
+button.danger:hover {
+  background: #fdecec;
+}
+
+/* ===== Campos ===== */
+input,
+textarea {
+  padding: 8px 10px;
+  border: 1px solid #e0e0de;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: #37352f;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2383e2;
+  box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.15);
+}
+
+/* ===== Linhas de formulário e listas ===== */
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
+.row input:not([type]),
+.row input[type="text"] {
+  flex: 1;
+  min-width: 140px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #f0f0ee;
+  border-radius: 4px;
+}
+
+.list li:hover {
+  background: #f7f7f5;
+}
+
+.list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.list label.done {
+  text-decoration: line-through;
+  color: #9b9a97;
+}
+
+.list button.danger {
+  border-color: transparent;
+  background: transparent;
+  opacity: 0;
+}
+
+.list li:hover button.danger {
+  opacity: 1;
+}
+
+/* ===== Notas ===== */
+.notes {
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notes-list > button {
+  margin-bottom: 8px;
+}
+
+.note-item {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #5f5e5b;
+  cursor: pointer;
+}
+
+.note-item:hover {
+  background: #f1f1ef;
+}
+
+.note-item.active {
+  background: #e8e8e5;
+  color: #37352f;
+  font-weight: 600;
+}
+
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Título grande, sem borda, estilo Notion */
+.note-editor input {
+  border: none;
+  padding: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.note-editor textarea {
+  min-height: 50vh;
+  border: none;
+  padding: 0;
+  resize: none;
+  font-size: 1rem;
+  line-height: 1.6;
+  box-shadow: none;
+}
+
+.note-editor button.danger {
+  align-self: flex-start;
+}
+
+/* ===== Desenho ===== */
+.canvas {
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border: 1px solid #e0e0de;
+  border-radius: 8px;
+  touch-action: none;
+}
+
+/* ===== Telas grandes ===== */
+@media (min-width: 700px) {
+  .notes {
+    flex-direction: row;
+  }
+
+  .notes-list {
+    width: 200px;
+    flex-shrink: 0;
+  }
+}
+
+/* ===== Celular: a barra lateral vira uma barra no topo ===== */
+@media (max-width: 700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ebebe9;
+    padding: 8px;
+  }
+
+  .workspace {
+    display: none;
+  }
+
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .content {
+    padding: 24px 16px 60px;
+  }
+
+  .page-title {
+    font-size: 1.7rem;
+  }
+
+  .list button.danger {
+    opacity: 1;
+  }
+}
+/* ===== Quadro (página inicial) ===== */
+.content.full {
+  max-width: none;
+  padding: 0;
+  height: 100vh;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  isolation: isolate; /* mantém o z-index dos widgets só dentro do quadro */
+}
+
+.board-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #b4b4b0;
+  pointer-events: none;
+}
+
+.board-menu {
+  position: absolute;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #e0e0de;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.board-menu button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+}
+
+.board-menu button:hover {
+  background: #f1f1ef;
+}
+
+/* ===== Widgets ===== */
+
+.w-note {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.w-note input {
+  border: none;
+  padding: 4px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.w-note textarea {
+  flex: 1;
+  border: none;
+  padding: 4px 0;
+  resize: none;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.w-draw {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.w-draw .row {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .content.full {
+    height: calc(100dvh - 56px);
+  }
+}
+
+/* ===== Widgets: aparência "invisível" ===== */
+.widget {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* A moldura só aparece quando você interage */
+.widget:hover,
+.widget:focus-within {
+  border-color: #e6e6e3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  cursor: grab;
+  touch-action: none; /* necessário para arrastar com o dedo */
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.widget:hover .widget-header,
+.widget:focus-within .widget-header {
+  opacity: 1;
+}
+
+.widget-title {
+  flex: 1;
+  font-size: 0.75rem;
+  color: #b4b4b0;
+}
+
+.widget-header button {
+  padding: 2px 6px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 0.8rem;
+}
+
+.widget-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, #c9c9c5 50%);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.widget:hover .resize-handle,
+.widget:focus-within .resize-handle {
+  opacity: 1;
+}
+
+/* Desenho: a área e as ferramentas também ficam discretas */
+.w-canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  touch-action: none;
+  transition: border-color 0.15s;
+}
+
+.widget:hover .w-canvas {
+  border-color: #ebebe9;
+}
+
+.w-draw .row {
+  margin-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.widget:hover .w-draw .row,
+.widget:focus-within .w-draw .row {
+  opacity: 1;
+}
+
+/* Campo de nova tarefa sem borda até você focar nele */
+.widget .row input:not([type]) {
+  border-color: transparent;
+  padding-left: 0;
+}
+
+.widget .row input:not([type]):focus {
+  border-color: #2383e2;
+  padding-left: 10px;
+}
+
+/* Textos de exemplo mais suaves */
+.widget ::placeholder {
+  color: #c4c4c0;
+}
+
+/* Celular/tablet: não existe "passar o mouse", então os controles
+   ficam sempre visíveis, só que bem discretos */
+@media (hover: none) {
+  .widget-header,
+  .resize-handle,
+  .w-draw .row {
+    opacity: 0.6;
+  }
+}
+
+/* ===== Dentro dos widgets, nada tem fundo branco ===== */
+.widget input:not([type="color"]),
+.widget textarea,
+.widget button:not(.active) {
+  background: transparent;
+}
+
+/* Efeitos ao passar o mouse, sem cobrir o que está atrás */
+.widget button:not(.active):hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.widget .list li:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
