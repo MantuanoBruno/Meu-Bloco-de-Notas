@@ -1,10 +1,10 @@
 import { useState } from "react";
-import Board from "./Board";
-import Notes from "./Notes";
-import Tasks from "./Tasks";
-import Agenda from "./Agenda";
-import Drawing from "./Drawing";
-import "./App.css";
+import Board from "./board/Board";
+import Notes from "./pages/Notes";
+import Tasks from "./pages/Tasks";
+import Agenda from "./pages/Agenda";
+import Drawing from "./pages/Drawing";
+import "./styles/App.css";
 
 type Tab = "board" | "notes" | "tasks" | "agenda" | "drawing";
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useLocalStorage } from "./useLocalStorage";
-import type { Note } from "./types";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+import type { Note } from "../types";
 
 export default function Notes() {
   const [notes, setNotes] = useLocalStorage<Note[]>("notes", []);

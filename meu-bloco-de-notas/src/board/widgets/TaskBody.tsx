@@ -1,29 +1,38 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { useLocalStorage } from "./useLocalStorage";
-import type { Task } from "./types";
+import type { TaskWidget } from "../../types";
 
-export default function Tasks() {
-  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
+type TaskProps = {
+  widget: TaskWidget;
+  onChange: (changes: Partial<TaskWidget>) => void;
+};
+
+export function TaskBody({ widget, onChange }: TaskProps) {
   const [text, setText] = useState("");
 
   function addTask(e: FormEvent) {
     e.preventDefault();
     const clean = text.trim();
     if (!clean) return;
-    setTasks([
-      ...tasks,
-      { id: Date.now().toString(), text: clean, done: false },
-    ]);
+    onChange({
+      items: [
+        ...widget.items,
+        { id: Date.now().toString(), text: clean, done: false },
+      ],
+    });
     setText("");
   }
 
-  function toggleTask(id: string) {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+  function toggle(id: string) {
+    onChange({
+      items: widget.items.map((t) =>
+        t.id === id ? { ...t, done: !t.done } : t
+      ),
+    });
   }
 
-  function deleteTask(id: string) {
-    setTasks(tasks.filter((t) => t.id !== id));
+  function remove(id: string) {
+    onChange({ items: widget.items.filter((t) => t.id !== id) });
   }
 
   return (
@@ -34,27 +43,24 @@ export default function Tasks() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Nova tarefa..."
         />
-        <button type="submit">Adicionar</button>
       </form>
-
       <ul className="list">
-        {tasks.map((t) => (
+        {widget.items.map((t) => (
           <li key={t.id}>
             <label className={t.done ? "done" : ""}>
               <input
                 type="checkbox"
                 checked={t.done}
-                onChange={() => toggleTask(t.id)}
+                onChange={() => toggle(t.id)}
               />
               {t.text}
             </label>
-            <button className="danger" onClick={() => deleteTask(t.id)}>
+            <button className="danger" onClick={() => remove(t.id)}>
               ✕
             </button>
           </li>
         ))}
       </ul>
-      {tasks.length === 0 && <p>Nenhuma tarefa ainda.</p>}
     </div>
   );
 }

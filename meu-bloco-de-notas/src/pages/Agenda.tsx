@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { useLocalStorage } from "./useLocalStorage";
-import type { AgendaEvent } from "./types";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+import type { AgendaEvent } from "../types";
 
 export default function Agenda() {
   const [events, setEvents] = useLocalStorage<AgendaEvent[]>("agenda", []);

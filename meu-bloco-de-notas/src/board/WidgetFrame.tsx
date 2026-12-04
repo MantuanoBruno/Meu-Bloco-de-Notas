@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
-import type { BoardWidget, WidgetBase } from "./types";
+import type { BoardWidget, WidgetBase } from "../types";
 
 const labels = { note: "📝 Nota", tasks: "✅ Tarefas", drawing: "🎨 Desenho" };
 

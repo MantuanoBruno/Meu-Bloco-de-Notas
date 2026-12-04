@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { useLocalStorage } from "./useLocalStorage";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 import WidgetFrame from "./WidgetFrame";
 import { DrawingBody, NoteBody, TaskBody } from "./widgets";
-import type { BoardWidget } from "./types";
+import type { BoardWidget } from "../types";
 
 type Kind = BoardWidget["kind"];
 
